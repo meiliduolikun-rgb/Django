@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Vacancies for Students | {{ job.title }}{% endblock %}
+
+{% block content %}
+<article class="detail-layout">
+    <aside class="detail-side">
+        <section class="company-box">
+            <p class="eyebrow">Company</p>
+            <h2>{{ job.company.name }}</h2>
+            <p>{{ job.company.city }}, {{ job.company.country }}</p>
+            <p>{{ job.company.industry }}</p>
+        </section>
+    </aside>
+
+    <section class="detail-main">
+        <p class="eyebrow">{{ job.get_job_type_display }}</p>
+        <h1>{{ job.title }}</h1>
+        <p class="lead">{{ job.description }}</p>
+
+        <dl class="facts">
+            <div>
+                <dt>Company</dt>
+                <dd>{{ job.company.name }}</dd>
+            </div>
+            <div>
+                <dt>Industry</dt>
+                <dd>{{ job.company.industry }}</dd>
+            </div>
+            <div>
+                <dt>Location</dt>
+                <dd>{{ job.location }}</dd>
+            </div>
+            <div>
+                <dt>Salary</dt>
+                <dd>{{ job.salary_min }}-{{ job.salary_max }} RUB</dd>
+            </div>
+            <div>
+                <dt>Experience</dt>
+                <dd>{{ job.experience_years }} years</dd>
+            </div>
+            <div>
+                <dt>Hours per week</dt>
+                <dd>{{ job.weekly_hours }}</dd>
+            </div>
+            <div>
+                <dt>Deadline</dt>
+                <dd>{{ job.deadline }}</dd>
+            </div>
+        </dl>
+
+        <section class="subsection">
+            <h2>Job details</h2>
+            <table class="data-table">
+                <tr>
+                    <th>Schedule</th>
+                    <th>Russian level</th>
+                    <th>Contact</th>
+                </tr>
+                <tr>
+                    <td>{{ job.detail.schedule_type }}</td>
+                    <td>{{ job.detail.russian_level }}</td>
+                    <td>{{ job.detail.contact_email }}</td>
+                </tr>
+            </table>
+            <p class="note">{{ job.detail.study_schedule_note }}</p>
+        </section>
+
+        <section class="subsection">
+            <h2>Skills</h2>
+            <ul class="tag-list">
+                {% for skill in job.skills.all %}
+                    <li>{{ skill.name }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="subsection">
+            <h2>Application requirements</h2>
+            <ul class="requirement-list">
+                {% for requirement in job.requirements.all %}
+                    <li>
+                        <strong>{{ requirement.title }}</strong>
+                        <span>{{ requirement.description }}</span>
+                    </li>
+                {% empty %}
+                    <li>No requirements have been added yet.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </section>
+</article>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Vacancies for Students | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-main">
+        <p class="eyebrow">Jobs for students</p>
+        <h1>Vacancies for Students</h1>
+        <p class="lead">
+            Simple list of internships and part-time jobs. Here it is easy to compare
+            salary, skills, work format, and language level.
+        </p>
+        <a class="button" href="{% url 'catalog:job_list' %}">View vacancies</a>
+    </div>
+    <aside class="stats-panel" aria-label="Site statistics">
+        <div class="stat">
+            <strong>{{ job_count }}</strong>
+            <span>Jobs</span>
+        </div>
+        <div class="stat">
+            <strong>{{ company_count }}</strong>
+            <span>Companies</span>
+        </div>
+        <div class="stat">
+            <strong>{{ skill_count }}</strong>
+            <span>Skills</span>
+        </div>
+    </aside>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <p class="eyebrow">Recommended</p>
+        <h2>Vacancies for students</h2>
+    </div>
+    <div class="job-list-compact">
+        {% for job in student_jobs %}
+            <article class="job-row">
+                <div>
+                    <h3><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h3>
+                    <p>{{ job.company.name }} | {{ job.location }}</p>
+                </div>
+                <div class="row-meta">
+                    <span>{{ job.get_job_type_display }}</span>
+                    <span>{{ job.salary_min }}-{{ job.salary_max }} RUB</span>
+                    <span>Deadline: {{ job.deadline }}</span>
+                </div>
+            </article>
+        {% empty %}
+            <p class="empty-state">No student vacancies yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

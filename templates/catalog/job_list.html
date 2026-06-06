@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Vacancies for Students | Jobs{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Vacancies</p>
+    <h1>Open jobs</h1>
+    <p>Here are all vacancies from the test database.</p>
+</section>
+
+<section class="job-grid">
+    {% for job in jobs %}
+        <article class="job-card job-card-large">
+            <div class="card-topline">
+                <span>{{ job.get_job_type_display }}</span>
+                <span>{{ job.location }}</span>
+            </div>
+            <h2><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h2>
+            <p>{{ job.description|truncatewords:26 }}</p>
+            <ul class="inline-list">
+                <li>{{ job.company.name }}</li>
+                <li>{{ job.salary_min }}-{{ job.salary_max }} RUB</li>
+                <li>{{ job.skill_count }} skills</li>
+                {% if job.is_remote %}<li>Remote</li>{% endif %}
+            </ul>
+        </article>
+    {% empty %}
+        <p class="empty-state">No vacancies have been added yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

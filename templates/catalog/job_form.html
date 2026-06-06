@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Vacancies for Students | Add vacancy{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">New vacancy</p>
+    <h1>Add a vacancy</h1>
+    <p>Fill in the form and the vacancy will appear in the list.</p>
+</section>
+
+<form class="job-form" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    {% for field in form %}
+        <div class="field {% if field.errors %}field-error{% endif %}">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}
+                <small>{{ field.help_text }}</small>
+            {% endif %}
+            {% for error in field.errors %}
+                <p class="error-text">{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <button class="button" type="submit">Save vacancy</button>
+        <a class="button button-ghost" href="{% url 'catalog:job_list' %}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

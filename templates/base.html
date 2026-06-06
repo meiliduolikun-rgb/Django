@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Vacancies for Students{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="{% url 'catalog:home' %}">Vacancies for Students</a>
+            <div class="nav-links">
+                <a href="{% url 'catalog:home' %}">Home</a>
+                <a href="{% url 'catalog:job_list' %}">Jobs</a>
+                <a class="button button-small" href="{% url 'catalog:job_create' %}">Add vacancy</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page">
+        {% if messages %}
+            <section class="messages" aria-label="Messages">
+                {% for message in messages %}
+                    <p class="message {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Django study project with test vacancies.</p>
+    </footer>
+</body>
+</html>
